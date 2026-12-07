@@ -35,13 +35,11 @@ while running:
 
 
                 
-        for objetos in objeto:
-            print(objetos)
-            objetos+1
+        
 
         print("\nAhora, eli")
 
-datos[clave] = valor
+#datos[clave] = valor
 
     else:
         print("has elegido inciar con una lista")
