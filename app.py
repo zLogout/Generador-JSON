@@ -12,18 +12,36 @@ while running:
     print("Bienvenido a el generador de archivos JSON")
     nombre_archivo =input("Escribe el nombre del programa: ")
     print("El nombre del programa ha sido guardado...")
-    input("Ahora, escribe si deseas iniciar con un objeto o con una lista: ")
+    selection = input("Ahora, escribe si deseas iniciar con un objeto o con una lista: ")
     if selection == "objeto":
-        objeto = {}
-        print("\nhas elegido inciar con un objeto \nPor favor digite las claves\n cuando termine, escriba 'salir': ")
+        nombre_archivo = {}
+        print("\nhas elegido inciar con un objeto")
+        print("Por favor, digite las clave con su valor")
+        clave_input=input("cuando termine, escriba 'salir': ")
         while bool1:
-            u_input = input("---> ")
-            if u_input == "salir":
+            if clave_input == "salir":
                 bool1 = False
+                print("saliendo...\n")
             else:
-                print("guardado...")
-        print()
+                clave = clave_input
+                for objetos in clave:
+                    nombre_archivo(clave)
+                valor_input=input(f"Clave guardada, ahora digite el valor para la clave {clave} o digite 'salir' para salir")
+                if valor_input == "salir":
+                    bool1 = False
+                    print("saliendo...\n") 
+                else:
+                    valor = valor_input
+
+
+                
+        for objetos in objeto:
+            print(objetos)
+            objetos+1
+
         print("\nAhora, eli")
+
+datos[clave] = valor
 
     else:
         print("has elegido inciar con una lista")
