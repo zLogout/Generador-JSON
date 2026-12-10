@@ -1,6 +1,7 @@
 #crear un programa que permita al usuario generar archivos JSON 
 import os
 import json
+from pathlib import Path
 
 running = True
 bool1 = True
@@ -14,30 +15,30 @@ while running:
     print("El nombre del programa ha sido guardado...")
     selection = input("Ahora, escribe si deseas iniciar con un objeto o con una lista: ")
     if selection == "objeto":
-        nombre_archivo = {}
+        datos_json = {}
         print("\nhas elegido inciar con un objeto")
-        print("Por favor, digite las clave con su valor")
-        clave_input=input("cuando termine, escriba 'salir': ")
         while bool1:
-            if clave_input == "salir":
+            clave_input=input("digite la clave o escriba 'salir': ")
+            if clave_input.lower() == "salir":
                 bool1 = False
                 print("saliendo...\n")
             else:
                 clave = clave_input
-                for objetos in clave:
-                    nombre_archivo(clave)
-                valor_input=input(f"Clave guardada, ahora digite el valor para la clave {clave} o digite 'salir' para salir")
-                if valor_input == "salir":
+                valor_input=input(f"Clave guardada, ahora digite el valor para '{clave}' o escriba 'salir' para salir: ")
+            if valor_input == "salir":
                     bool1 = False
                     print("saliendo...\n") 
-                else:
+            else:
                     valor = valor_input
-
-
-                
-        
-
-        print("\nAhora, eli")
+                    datos_json[clave] = valor
+        try:
+            if os.path.exists (nombre_archivo+".json"):
+                with open(nombre_archivo + ".json", "r", encoding="utf-8") as archivo:
+                    lista_estudiante = json.load(archivo)
+            with open(nombre_archivo + ".json", "w", encoding="utf-8") as archivo:
+                json.dump(datos_json, archivo, indent=4)
+        except Exception as e:
+            print("error al guardar el JSON", e)  
 
 #datos[clave] = valor
 
