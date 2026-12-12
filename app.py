@@ -2,11 +2,13 @@
 import os
 import json
 from pathlib import Path
+from Metodos import Objeto_Clase
+from Metodos import Lista
 
 running = True
 bool1 = True
 bool2 = True
-#clave valor clave valor clave valor
+
 
 while running:
     print("Bienvenido a el generador de archivos JSON")
@@ -15,52 +17,39 @@ while running:
     while bool1:
         selection = input("escribe objeto o lista de acuerdo a el que utilizarás:  ")
         if selection == "objeto":
-            datos_json = {}
+            objeto = Objeto_Clase(nombre_archivo)
             print("\nhas elegido inciar con un objeto")
-            clave_input=input("digite la clave o escriba 'salir': ")
-            if clave_input.lower() == "salir":
-                bool1 = False
-                print("saliendo...\n")
-                break
-            else:
-                clave = clave_input
-                valor_input=input(f"Clave guardada, ahora digite el valor para '{clave}' o escriba 'salir' para salir: ")
-                if valor_input == "salir":
+            bucle_objeto = True
+            while bucle_objeto == True:
+                clave_input=input("digite la clave o escriba 'salir': ")
+                if clave_input.lower() == "salir":
                     bool1 = False
-                    print("saliendo...\n") 
+                    bucle_objeto=False
+                    print("saliendo...\n")
                     break
                 else:
-                    valor = valor_input
-                    datos_json[clave] = valor
-                    try:
-                        if os.path.exists (nombre_archivo+".json"):
-                            with open(nombre_archivo + ".json", "r", encoding="utf-8") as archivo:
-                                lista_estudiante = json.load(archivo)
-                        with open(nombre_archivo + ".json", "w", encoding="utf-8") as archivo:
-                            json.dump(datos_json, archivo, indent=4)
-                        print("tu archivo json ha sido generado con exito!")
+                    clave = clave_input
+                    valor_input=input(f"Clave guardada, ahora digite el valor para '{clave}' o escriba 'salir' para salir: ")
+                    if valor_input == "salir":
+                        bool1 = False
+                        bucle_objeto=False
+                        print("saliendo...\n") 
                         break
-                    except Exception as e:
-                        print("error al guardar el JSON", e)  
-                    #datos[clave] = valor
+                    else:
+                        valor = valor_input
+                        objeto.agregar_objetos(clave_input,valor_input)
+
         else:
             print("has elegido inciar con una lista")
             datos_json = []
             bucle_lista = True
+            lista = Lista(nombre_archivo)
             while bucle_lista == True:
                 clave_input=input("digite el dato de la lista o escriba 'salir': ")
                 if clave_input.lower() == "salir":
                     bucle_lista = False
                     print("saliendo...\n")
-                    try:
-                        if os.path.exists (nombre_archivo+".json"):
-                            with open(nombre_archivo + ".json", "r", encoding="utf-8") as archivo:
-                                lista_estudiante = json.load(archivo)
-                        with open(nombre_archivo + ".json", "w", encoding="utf-8") as archivo:
-                            json.dump(datos_json, archivo, indent=4)
-                            print("tu archivo json ha sido generado con exito!")
-                            break
-                    except Exception as e:
-                        print("error al guardar el JSON", e)
+                    Lista.agregar_lista(clave_input)
                 else:
                     datos_json.append(clave_input)
+                    Lista.agregar_lista(clave_input)
