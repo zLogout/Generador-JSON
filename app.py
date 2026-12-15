@@ -8,48 +8,50 @@ from Metodos import Lista
 running = True
 bool1 = True
 bool2 = True
+nombre_guardado = False
 
 
 while running:
     print("Bienvenido a el generador de archivos JSON")
-    nombre_archivo =input("Escribe el nombre del programa: ")
-    print("El nombre del programa ha sido guardado...")
-    while bool1:
-        selection = input("escribe objeto o lista de acuerdo a el que utilizarás:  ")
-        if selection == "objeto":
-            objeto = Objeto_Clase(nombre_archivo)
-            print("\nhas elegido inciar con un objeto")
-            bucle_objeto = True
-            while bucle_objeto == True:
-                clave_input=input("digite la clave o escriba 'salir': ")
-                if clave_input.lower() == "salir":
-                    bool1 = False
-                    bucle_objeto=False
-                    print("saliendo...\n")
-                    break
-                else:
-                    clave = clave_input
-                    valor_input=input(f"Clave guardada, ahora digite el valor para '{clave}' o escriba 'salir' para salir: ")
-                    if valor_input == "salir":
-                        bool1 = False
-                        bucle_objeto=False
-                        print("saliendo...\n") 
-                        break
-                    else:
-                        valor = valor_input
-                        objeto.agregar_objetos(clave_input,valor_input)
+    if nombre_guardado == False:
+        nombre_archivo =input("Escribe el nombre del programa: ")
+        print("El nombre del programa ha sido guardado...")
+        nombre_guardado = True
+    else:    
+        while bool1:
+                selection = input("escribe objeto o lista de acuerdo a el que utilizarás:  ")
+                if selection == "objeto":
+                    objeto = Objeto_Clase(nombre_archivo)
+                    print("\nhas elegido inciar con un objeto")
+                    bucle_objeto = True
+                    while bucle_objeto == True:
+                        clave_input=input("digite la clave o escriba 'salir': ")
+                        if clave_input.lower() == "salir":
+                            bucle_objeto=False
+                            print("saliendo...\n")
+                            break
+                        else:
+                            clave = clave_input
+                            valor_input=input(f"Clave guardada, ahora digite el valor para '{clave}' o escriba 'salir' para salir: ")
+                            if valor_input == "salir":
+                                bool1 = False
+                                bucle_objeto=False
+                                print("saliendo...\n") 
+                                break
+                            else:
+                                valor = valor_input
+                                objeto.agregar_objetos(clave_input,valor_input)
 
-        else:
-            print("has elegido inciar con una lista")
-            datos_json = []
-            bucle_lista = True
-            lista = Lista(nombre_archivo)
-            while bucle_lista == True:
-                clave_input=input("digite el dato de la lista o escriba 'salir': ")
-                if clave_input.lower() == "salir":
-                    bucle_lista = False
-                    print("saliendo...\n")
-                    Lista.agregar_lista(clave_input)
                 else:
-                    datos_json.append(clave_input)
-                    Lista.agregar_lista(clave_input)
+                    print("has elegido inciar con una lista")
+                    datos_json = []
+                    bucle_lista = True
+                    lista = Lista(nombre_archivo)
+                    while bucle_lista == True:
+                        clave_input=input("digite el dato de la lista o escriba 'salir': ")
+                        if clave_input.lower() == "salir":
+                            bucle_lista = False
+                            print("saliendo...\n")
+                            Lista.agregar_lista(clave_input)
+                        else:
+                            Lista.agregar_lista()
