@@ -44,14 +44,23 @@ while running:
 
                 else:
                     print("has elegido inciar con una lista")
-                    datos_json = []
+                    lista = []
                     bucle_lista = True
                     lista = Lista(nombre_archivo)
+                    nombre_lista=input("digite el nombre de la lista: ")
+                    print("el nombre de la lista ha sido guardado")
                     while bucle_lista == True:
-                        clave_input=input("digite el dato de la lista o escriba 'salir': ")
-                        if clave_input.lower() == "salir":
+                        clave_input=input("escribe el elemento de la lista a continuación o escriba 'salir' para salir: ")
+                        if clave_input == "salir":
+                            with open(nombre_archivo + ".json", "w", encoding="utf-8") as archivo:
+                                json.dump(lista, archivo, indent=4,ensure_ascii=False)
+                                print("tu objeto has sido guardado con exito!")
+                                                #datos[clave] = valor
+
+
                             bucle_lista = False
                             print("saliendo...\n")
-                            Lista.agregar_lista(clave_input)
                         else:
-                            Lista.agregar_lista()
+                            lista.append(clave_input)
+                           
+                                #de array a json
