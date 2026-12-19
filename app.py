@@ -10,7 +10,6 @@ bool1 = True
 bool2 = True
 nombre_guardado = False
 
-
 while running:
     print("Bienvenido a el generador de archivos JSON")
     if nombre_guardado == False:
@@ -52,15 +51,8 @@ while running:
                     while bucle_lista == True:
                         clave_input=input("escribe el elemento de la lista a continuación o escriba 'salir' para salir: ")
                         if clave_input == "salir":
-                            with open(nombre_archivo + ".json", "w", encoding="utf-8") as archivo:
-                                json.dump(lista, archivo, indent=4,ensure_ascii=False)
-                                print("tu objeto has sido guardado con exito!")
-                                                #datos[clave] = valor
-
-
                             bucle_lista = False
                             print("saliendo...\n")
                         else:
-                            lista.append(clave_input)
+                            lista.agregar_lista(clave_input)
                            
-                                #de array a json
